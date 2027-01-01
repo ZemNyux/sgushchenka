@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сгущёнка — Молоко</title>
+  <meta name="theme-color" content="#e0e0e0">
+  <link rel="icon" href="./icon.svg">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#E0E0E0;overflow:hidden;height:100dvh;display:grid;place-items:center}
+    .frame{position:relative;overflow:clip;isolation:isolate;border-radius:14px;box-shadow:0 16px 45px -14px #101f3347,0 3px 9px #11192f0e;background:#1359bb}
+    iframe{display:block;width:1512px;height:945px;border:0;transform-origin:top left;position:absolute;inset:0}
+  </style>
+</head>
+<body>
+  <div class="frame"><iframe title="Сгущёнка. Интерактивная история в шести главах" src="./story.html" width="1512" height="945" allow="clipboard-write 'self'"></iframe></div>
+  <script>
+    const frame = document.querySelector('.frame'), site = frame.firstElementChild
+    function fitFrame(){
+      const gap = Math.min(36, Math.min(innerWidth, innerHeight) * .038)
+      const scale = Math.min(1, (innerWidth - 2*gap) / 1512, (innerHeight - 2*gap) / 945)
+      frame.style.width = 1512 * scale + 'px'
+      frame.style.height = 945 * scale + 'px'
+      site.style.transform = 'scale(' + scale + ')'
+    }
+    fitFrame()
+    addEventListener('resize', fitFrame)
+    addEventListener('wheel', (event) => {
+      if(event.ctrlKey || !event.deltaY) return
+      site.contentWindow?.dispatchEvent(new WheelEvent('wheel', {deltaY:event.deltaY,deltaMode:event.deltaMode}))
+    }, {passive:true})
+    addEventListener('keydown', (event) => {
+      if (!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown','Home','End',' '].includes(event.key)) return
+      event.preventDefault()
+      site.contentWindow.focus()
+      site.contentWindow.dispatchEvent(new KeyboardEvent('keydown', {key:event.key,shiftKey:event.shiftKey}))
+    })
+  </script>
+</body>
+</html>
